@@ -1,4 +1,5 @@
 <?php
+session_start();
 require_once '../config/functions.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -26,6 +27,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     switch ($action) {
         case 'view':
             viewBook();
+            break;
+        case 'delete':
+            deleteBook();
             break;
         default:
             $_SESSION['message'] = 'Invalid action specified.';
@@ -66,10 +70,12 @@ function addBook() {
         
         $_SESSION['message'] = 'Book added successfully!';
         $_SESSION['message_type'] = 'success';
+        $_SESSION['show_toast'] = true;
         
     } catch (PDOException $e) {
         $_SESSION['message'] = 'Error adding book: ' . $e->getMessage();
         $_SESSION['message_type'] = 'danger';
+        $_SESSION['show_toast'] = true;
     }
     
     header('Location: ../books.php');
@@ -109,14 +115,17 @@ function updateBook() {
         if ($stmt->rowCount() > 0) {
             $_SESSION['message'] = 'Book updated successfully!';
             $_SESSION['message_type'] = 'success';
+            $_SESSION['show_toast'] = true;
         } else {
             $_SESSION['message'] = 'No changes were made or book not found.';
             $_SESSION['message_type'] = 'warning';
+            $_SESSION['show_toast'] = true;
         }
         
     } catch (PDOException $e) {
         $_SESSION['message'] = 'Error updating book: ' . $e->getMessage();
         $_SESSION['message_type'] = 'danger';
+        $_SESSION['show_toast'] = true;
     }
     
     header('Location: ../books.php');
@@ -151,14 +160,17 @@ function deleteBook() {
         if ($stmt->rowCount() > 0) {
             $_SESSION['message'] = 'Book deleted successfully!';
             $_SESSION['message_type'] = 'success';
+            $_SESSION['show_toast'] = true;
         } else {
             $_SESSION['message'] = 'Book not found.';
             $_SESSION['message_type'] = 'warning';
+            $_SESSION['show_toast'] = true;
         }
         
     } catch (PDOException $e) {
         $_SESSION['message'] = 'Error deleting book: ' . $e->getMessage();
         $_SESSION['message_type'] = 'danger';
+        $_SESSION['show_toast'] = true;
     }
     
     header('Location: ../books.php');

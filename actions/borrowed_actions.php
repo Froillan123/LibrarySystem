@@ -1,4 +1,5 @@
 <?php
+session_start();
 require_once '../config/functions.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -87,10 +88,12 @@ function addBorrowedBook() {
         
         $_SESSION['message'] = 'Book borrowed successfully!';
         $_SESSION['message_type'] = 'success';
+        $_SESSION['show_toast'] = true;
         
     } catch (PDOException $e) {
         $_SESSION['message'] = 'Error borrowing book: ' . $e->getMessage();
         $_SESSION['message_type'] = 'danger';
+        $_SESSION['show_toast'] = true;
     }
     
     header('Location: ../borrowed.php');
@@ -151,14 +154,17 @@ function updateBorrowedBook() {
         if ($stmt->rowCount() > 0) {
             $_SESSION['message'] = 'Borrowed book record updated successfully!';
             $_SESSION['message_type'] = 'success';
+            $_SESSION['show_toast'] = true;
         } else {
             $_SESSION['message'] = 'No changes were made or record not found.';
             $_SESSION['message_type'] = 'warning';
+            $_SESSION['show_toast'] = true;
         }
         
     } catch (PDOException $e) {
         $_SESSION['message'] = 'Error updating borrowed book record: ' . $e->getMessage();
         $_SESSION['message_type'] = 'danger';
+        $_SESSION['show_toast'] = true;
     }
     
     header('Location: ../borrowed.php');
@@ -203,14 +209,17 @@ function deleteBorrowedBook() {
         if ($stmt->rowCount() > 0) {
             $_SESSION['message'] = 'Book returned successfully! "' . $borrowedInfo['title'] . '" has been returned by ' . $borrowedInfo['member_name'] . '.';
             $_SESSION['message_type'] = 'success';
+            $_SESSION['show_toast'] = true;
         } else {
             $_SESSION['message'] = 'Record not found.';
             $_SESSION['message_type'] = 'warning';
+            $_SESSION['show_toast'] = true;
         }
         
     } catch (PDOException $e) {
         $_SESSION['message'] = 'Error returning book: ' . $e->getMessage();
         $_SESSION['message_type'] = 'danger';
+        $_SESSION['show_toast'] = true;
     }
     
     header('Location: ../borrowed.php');

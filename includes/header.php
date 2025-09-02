@@ -92,9 +92,96 @@
             font-size: 0.875rem;
             color: #6c757d;
         }
+        
+        /* Toast Notification Styles */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+        
+        .toast {
+            min-width: 300px;
+            margin-bottom: 10px;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .toast.success {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+        }
+        
+        .toast.danger {
+            background: linear-gradient(135deg, #dc3545, #e74c3c);
+            color: white;
+        }
+        
+        .toast.warning {
+            background: linear-gradient(135deg, #ffc107, #fd7e14);
+            color: white;
+        }
+        
+        .toast.info {
+            background: linear-gradient(135deg, #17a2b8, #6f42c1);
+            color: white;
+        }
+        
+        .toast-header {
+            background: transparent;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 0.75rem 1rem 0.5rem;
+        }
+        
+        .toast-body {
+            padding: 0.75rem 1rem;
+            font-weight: 500;
+        }
+        
+        .toast .btn-close {
+            filter: invert(1);
+        }
+        
+        /* Animation for toast appearance */
+        .toast.show {
+            animation: slideInRight 0.3s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        /* Animation for toast disappearance */
+        .toast.hide {
+            animation: slideOutRight 0.3s ease-in forwards;
+        }
+        
+        @keyframes slideOutRight {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
     </style>
 </head>
 <body>
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+    
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
         <div class="container">
@@ -128,6 +215,7 @@
                             <i class="bi bi-arrow-left-right"></i> Borrowed Books
                         </a>
                     </li>
+
                 </ul>
                 
                 <div class="navbar-nav">
@@ -146,10 +234,14 @@
     <!-- Main Content Container -->
     <div class="container mt-4">
         <?php if (isset($_SESSION['message'])): ?>
-            <div class="alert alert-<?php echo $_SESSION['message_type']; ?> alert-dismissible fade show" role="alert">
-                <i class="bi bi-<?php echo $_SESSION['message_type'] == 'success' ? 'check-circle' : 'exclamation-triangle'; ?>"></i>
-                <?php echo $_SESSION['message']; ?>
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            </div>
+            <?php if (isset($_SESSION['show_toast']) && $_SESSION['show_toast']): ?>
+                <!-- Toast message will be shown by JavaScript in footer -->
+                <div id="toastMessage" data-message="<?php echo htmlspecialchars($_SESSION['message']); ?>" data-type="<?php echo $_SESSION['message_type']; ?>"></div>
+                <?php unset($_SESSION['show_toast']); ?>
+            <?php else: ?>
+                <div class="alert alert-<?php echo $_SESSION['message_type']; ?> alert-dismissible fade show" role="alert">
+                    <i class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            <?php endif; ?>
             <?php unset($_SESSION['message'], $_SESSION['message_type']); ?>
         <?php endif; ?>

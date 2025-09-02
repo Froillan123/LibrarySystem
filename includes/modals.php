@@ -375,7 +375,7 @@ function viewBook(id) {
 function showDeleteConfirm(type, id, name) {
     document.getElementById('deleteItemInfo').innerHTML = `
         <div class="alert alert-warning">
-            <strong>${type}:</strong> ${name}
+            <strong>${type.charAt(0).toUpperCase() + type.slice(1)}:</strong> ${name}
         </div>
     `;
     

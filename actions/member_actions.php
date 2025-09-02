@@ -1,4 +1,5 @@
 <?php
+session_start();
 require_once '../config/functions.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -26,6 +27,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     switch ($action) {
         case 'view':
             viewMember();
+            break;
+        case 'delete':
+            deleteMember();
             break;
         default:
             $_SESSION['message'] = 'Invalid action specified.';
@@ -74,10 +78,12 @@ function addMember() {
         
         $_SESSION['message'] = 'Member added successfully!';
         $_SESSION['message_type'] = 'success';
+        $_SESSION['show_toast'] = true;
         
     } catch (PDOException $e) {
         $_SESSION['message'] = 'Error adding member: ' . $e->getMessage();
         $_SESSION['message_type'] = 'danger';
+        $_SESSION['show_toast'] = true;
     }
     
     header('Location: ../members.php');
@@ -125,14 +131,17 @@ function updateMember() {
         if ($stmt->rowCount() > 0) {
             $_SESSION['message'] = 'Member updated successfully!';
             $_SESSION['message_type'] = 'success';
+            $_SESSION['show_toast'] = true;
         } else {
             $_SESSION['message'] = 'No changes were made or member not found.';
             $_SESSION['message_type'] = 'warning';
+            $_SESSION['show_toast'] = true;
         }
         
     } catch (PDOException $e) {
         $_SESSION['message'] = 'Error updating member: ' . $e->getMessage();
         $_SESSION['message_type'] = 'danger';
+        $_SESSION['show_toast'] = true;
     }
     
     header('Location: ../members.php');
@@ -167,14 +176,17 @@ function deleteMember() {
         if ($stmt->rowCount() > 0) {
             $_SESSION['message'] = 'Member deleted successfully!';
             $_SESSION['message_type'] = 'success';
+            $_SESSION['show_toast'] = true;
         } else {
             $_SESSION['message'] = 'Member not found.';
             $_SESSION['message_type'] = 'warning';
+            $_SESSION['show_toast'] = true;
         }
         
     } catch (PDOException $e) {
         $_SESSION['message'] = 'Error deleting member: ' . $e->getMessage();
         $_SESSION['message_type'] = 'danger';
+        $_SESSION['show_toast'] = true;
     }
     
     header('Location: ../members.php');
